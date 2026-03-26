@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Love Game</title>
+
+<style>
+    body {
+        text-align: center;
+        margin-top: 100px;
+        font-family: Arial;
+        overflow: hidden;
+    }
+
+    h2 {
+        font-size: 28px;
+        transition: 0.3s;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 10px;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        transition: all 0.3s ease;
+    }
+
+    #happyText {
+        font-size: 40px;
+        color: green;
+        display: none;
+        margin-top: 30px;
+        animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        animation: fall 2s linear infinite;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(-100px); }
+        to { transform: translateY(100vh); }
+    }
+</style>
+</head>
+
+<body>
+
+<h2 id="question">wach ktbghini ?? 😏</h2>
+
+<button id="yesBtn">Ah 💖</button>
+<button id="noBtn">La 😅</button>
+
+<div id="happyText">Yeeeees 🎉🥳💘</div>
+
+<script>
+    let size = 16;
+    let index = 0;
+
+    let questions = [
+        "wach mt2akda ? 😳",
+        "fekri 2 merat 😏",
+        "bzzaf 3lik La 😢",
+        "3lach katgol la 😭",
+        "hadi akher forsa 😤",
+        "rah ghadi ndir effort 😂",
+        "please goul Ah 🥺"
+    ];
+
+    document.getElementById("noBtn").onclick = function() {
+        // تكبير زر Ah
+        size += 5;
+        let yesBtn = document.getElementById("yesBtn");
+        yesBtn.style.fontSize = size + "px";
+        yesBtn.style.padding = (size / 2) + "px " + size + "px";
+
+        // تبديل السؤال
+        let question = document.getElementById("question");
+        question.textContent = questions[index % questions.length];
+        index++;
+    };
+
+    document.getElementById("yesBtn").onclick = function() {
+        document.getElementById("happyText").style.display = "block";
+
+        for (let i = 0; i < 50; i++) {
+            let confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+            confetti.style.backgroundColor =
+                "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+
+            confetti.style.animationDuration = (Math.random() * 2 + 1) + "s";
+
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+                confetti.remove();
+            }, 2000);
+        }
+    };
+</script>
+
+</body>
+</html>
